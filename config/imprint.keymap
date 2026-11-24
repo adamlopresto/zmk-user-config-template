@@ -1816,6 +1816,15 @@
 
             // "wherever "
         };
+
+        new_sentence_and: new_sentence_and {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&unshift_to_0 &none &kp SPACE &kp LS(A) &kp N &kp D &kp SPACE>;
+            label = "NEW_SENTENCE_AND";
+            wait-ms = <5>;
+            tap-ms = <5>;
+        };
     };
 
     combos {
@@ -1959,12 +1968,12 @@
 
         nav_editing {
             bindings = <
-&kp F12         &kp F1             &kp F2             &kp F3                 &kp F4          &kp F5                         &kp F6         &kp F7             &kp F8           &kp F9               &kp F10      &kp F11
-&to 4           &trans             &trans             &trans                 &kp END         &kp LC(A)                      &kp HOME       &trans             &trans           &trans               &kp HOME     &error
-&trans          &select_word_left  &kp LC(RIGHT)      &select_word_right     &alt_tab_mm     &kp LC(UP)                     &error         &select_line_down  &select_line_up  &open_line           &error       &select_line_down
-&trans          &hml LCMD HOME     &hml LALT PAGE_UP  &hml LSHIFT PAGE_DOWN  &hml LCTRL END  &kp LC(DOWN)                   &kp LEFT       &hmr RCTRL DOWN    &hmr LSHIFT UP   &hmr LEFT_ALT RIGHT  &paste_line  &trans
-&kt LEFT_SHIFT  &error             &cut_line          &del_line              &to 2           &kp LC(LEFT)                   &tog_on 1      &kp C_VOL_DN       &kp C_VOL_UP     &kp DOT              &error       &trans
-&trans          &trans             &trans             &trans                 &trans                                                        &trans             &trans           &trans               &trans       &trans
+&kp F12         &kp F1             &kp F2              &kp F3                &kp F4          &kp F5                         &kp F6         &kp F7             &kp F8           &kp F9               &kp F10      &kp F11
+&to 4           &trans             &trans              &trans                &kp END         &kp LC(A)                      &kp HOME       &trans             &trans           &trans               &kp HOME     &error
+&trans          &select_word_left  &kp LC(RIGHT)       &select_word_right    &alt_tab_mm     &kp LC(UP)                     &error         &select_line_down  &select_line_up  &open_line           &error       &select_line_down
+&trans          &hml LCMD HOME     &hml LALT C_VOL_UP  &hml LSHIFT C_VOL_DN  &hml LCTRL END  &kp LC(DOWN)                   &kp LEFT       &hmr RCTRL DOWN    &hmr LSHIFT UP   &hmr LEFT_ALT RIGHT  &paste_line  &trans
+&kt LEFT_SHIFT  &error             &cut_line           &del_line             &to 2           &kp LC(LEFT)                   &tog_on 1      &kp PAGE_DOWN      &kp PAGE_UP      &trans               &error       &trans
+&trans          &trans             &kp LC(N0)          &kp LC(MINUS)         &kp LC(PLUS)                                                  &trans             &trans           &trans               &trans       &trans
                                                                              &trans          &trans        &trans           &trans         &trans             &unshift_to_0
                                                                              &trans          &trans        &unshift_to_0    &unshift_to_0  &trans             &trans
             >;
@@ -2050,14 +2059,14 @@
 
         new_sentence {
             bindings = <
-&sentence_start_kp GRAVE      &bt BT_SEL 0                    &bt BT_SEL 1                        &bt BT_SEL 2                          &cancel_layer_kp LA(F4)          &cancel_layer_kp F5                  &rgb_ug RGB_TOG            &cancel_layer_kp F7              &cancel_layer_kp F8               &cancel_layer_kp F9             &cancel_layer_kp F10              &cancel_layer_kp F11
-&sentence_start_kp LS(EQUAL)  &sentence_start_kp LS(N1)       &sentence_start_kp LS(N2)           &sentence_start_kp LS(N3)             &sentence_start_kp LS(N4)        &sentence_start_kp LS(N5)            &sentence_start_kp LS(N6)  &sentence_start_kp LS(N7)        &sentence_start_kp LS(N8)         &sentence_start_kp LS(N9)       &sentence_start_kp LS(N0)         &sentence_start_kp BACKSLASH
-&cancel_layer_kp TAB          &sentence_start_the_macro       &sentence_start_kp LS(W)            &sentence_start_kp LS(E)              &sentence_start_kp LS(R)         &sentence_start_kp LS(T)             &sentence_start_kp LS(Y)   &sentence_start_kp LS(U)         &sentence_start_kp LS(I)          &sentence_start_kp LS(O)        &sentence_start_kp LS(SEMICOLON)  &sentence_start_kp MINUS
-&ctrl_esc LCTRL ESCAPE        &hml_new_sentence (LGUI) LS(A)  &hml_new_sentence (LEFT_ALT) LS(S)  &hml_new_sentence (LEFT_SHIFT) LS(D)  &hml_new_sentence (LCTRL) LS(F)  &sentence_start_kp LS(G)             &sentence_start_kp LS(H)   &hmr_new_sentence (RCTRL) LS(J)  &hmr_new_sentence (LSHIFT) LS(K)  &hmr_new_sentence (LALT) LS(L)  &hmr_new_sentence (LGUI) LS(P)    &cancel_layer_kp SQT
-&sentence_start_kp LS(Q)      &sentence_start_kp LS(Z)        &sentence_start_kp LS(X)            &sentence_start_kp LS(C)              &sentence_start_kp LS(V)         &sentence_start_kp LS(B)             &sentence_start_kp LS(N)   &sentence_start_kp LS(M)         &sentence_start_kp LS(COMMA)      &error_kp DOT                   &sentence_start_kp LS(FSLH)       &cancel_layer_kp DOUBLE_QUOTES
-&cancel_layer_win_left        &cancel_layer_win_right         &cancel_layer_mkp MCLK              &cancel_layer_mkp LCLK                &trans                                                                                           &trans                           &sentence_start_kp UNDERSCORE     &sentence_start_kp EQUAL        &cancel_layer_kp LS(LC(TAB))      &cancel_layer_kp LC(TAB)
-                                                                                                                                        &rgb_layer_tap_enter 3 ENTER     &cancel_capsword_shift     &trans    &cancel_layer_mkp MCLK     &cancel_layer_mkp LCLK           &rgb_layer_tap_space 1 SPACE
-                                                                                                                                        &cancel_layer_mkp RCLK           &trans                     &trans    &mo_to_blue 1 1            &cancel_layer_kp BACKSPACE       &cancel_layer_kp LC(BACKSPACE)
+&sentence_start_kp GRAVE      &bt BT_SEL 0                    &bt BT_SEL 1                        &bt BT_SEL 2                          &cancel_layer_kp LA(F4)          &cancel_layer_kp F5                                  &rgb_ug RGB_TOG            &cancel_layer_kp F7              &cancel_layer_kp F8               &cancel_layer_kp F9             &cancel_layer_kp F10              &cancel_layer_kp F11
+&sentence_start_kp LS(EQUAL)  &sentence_start_kp LS(N1)       &sentence_start_kp LS(N2)           &sentence_start_kp LS(N3)             &sentence_start_kp LS(N4)        &sentence_start_kp LS(N5)                            &sentence_start_kp LS(N6)  &sentence_start_kp LS(N7)        &sentence_start_kp LS(N8)         &sentence_start_kp LS(N9)       &sentence_start_kp LS(N0)         &sentence_start_kp BACKSLASH
+&cancel_layer_kp TAB          &sentence_start_the_macro       &sentence_start_kp LS(W)            &sentence_start_kp LS(E)              &sentence_start_kp LS(R)         &sentence_start_kp LS(T)                             &sentence_start_kp LS(Y)   &sentence_start_kp LS(U)         &sentence_start_kp LS(I)          &sentence_start_kp LS(O)        &sentence_start_kp LS(SEMICOLON)  &sentence_start_kp MINUS
+&ctrl_esc LCTRL ESCAPE        &hml_new_sentence (LGUI) LS(A)  &hml_new_sentence (LEFT_ALT) LS(S)  &hml_new_sentence (LEFT_SHIFT) LS(D)  &hml_new_sentence (LCTRL) LS(F)  &sentence_start_kp LS(G)                             &sentence_start_kp LS(H)   &hmr_new_sentence (RCTRL) LS(J)  &hmr_new_sentence (LSHIFT) LS(K)  &hmr_new_sentence (LALT) LS(L)  &hmr_new_sentence (LGUI) LS(P)    &cancel_layer_kp SQT
+&sentence_start_kp LS(Q)      &sentence_start_kp LS(Z)        &sentence_start_kp LS(X)            &sentence_start_kp LS(C)              &sentence_start_kp LS(V)         &sentence_start_kp LS(B)                             &sentence_start_kp LS(N)   &sentence_start_kp LS(M)         &sentence_start_kp LS(COMMA)      &error_kp DOT                   &sentence_start_kp LS(FSLH)       &cancel_layer_kp DOUBLE_QUOTES
+&cancel_layer_win_left        &cancel_layer_win_right         &cancel_layer_mkp MCLK              &cancel_layer_mkp LCLK                &trans                                                                                                           &trans                           &sentence_start_kp UNDERSCORE     &sentence_start_kp EQUAL        &cancel_layer_kp LS(LC(TAB))      &cancel_layer_kp LC(TAB)
+                                                                                                                                        &rgb_layer_tap_enter 3 ENTER     &trans                     &cancel_layer_kp K_APP    &cancel_layer_mkp MCLK     &cancel_layer_mkp LCLK           &rgb_layer_tap_space 1 SPACE
+                                                                                                                                        &cancel_layer_mkp RCLK           &trans                     &trans                    &mo_to_blue 1 1            &cancel_layer_kp BACKSPACE       &cancel_layer_kp LC(BACKSPACE)
             >;
         };
 
