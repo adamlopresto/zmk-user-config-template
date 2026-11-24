@@ -1941,12 +1941,20 @@
         and_combo {
             bindings = <&and_macro>;
             key-positions = <43 40>;
-            require-prior-idle-ms = <10>;
+            require-prior-idle-ms = <0>;
+            layers = <0 6>;
         };
 
         thanks_combo {
             bindings = <&thanks_macro>;
             key-positions = <43 29>;
+        };
+
+        new_sentence_and_combo {
+            bindings = <&new_sentence_and>;
+            key-positions = <43 40>;
+            require-prior-idle-ms = <0>;
+            layers = <8>;
         };
     };
 
@@ -1973,7 +1981,7 @@
 &trans          &select_word_left  &kp LC(RIGHT)       &select_word_right    &alt_tab_mm     &kp LC(UP)                     &error         &select_line_down  &select_line_up  &open_line           &error       &select_line_down
 &trans          &hml LCMD HOME     &hml LALT C_VOL_UP  &hml LSHIFT C_VOL_DN  &hml LCTRL END  &kp LC(DOWN)                   &kp LEFT       &hmr RCTRL DOWN    &hmr LSHIFT UP   &hmr LEFT_ALT RIGHT  &paste_line  &trans
 &kt LEFT_SHIFT  &error             &cut_line           &del_line             &to 2           &kp LC(LEFT)                   &tog_on 1      &kp PAGE_DOWN      &kp PAGE_UP      &trans               &error       &trans
-&trans          &trans             &kp LC(N0)          &kp LC(MINUS)         &kp LC(PLUS)                                                  &trans             &trans           &trans               &trans       &trans
+&trans          &kp LC(N0)         &kp LC(MINUS)       &kp LC(PLUS)          &none                                                         &trans             &trans           &trans               &trans       &trans
                                                                              &trans          &trans        &trans           &trans         &trans             &unshift_to_0
                                                                              &trans          &trans        &unshift_to_0    &unshift_to_0  &trans             &trans
             >;
