@@ -1051,14 +1051,13 @@
         };
 
         kp_h: kp_h {
-            compatible = "zmk,behavior-macro";
+            compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
             bindings = <&sl 14 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "KP_H";
-            wait-ms = <5>;
-            tap-ms = <5>;
-        };
-        
+             label = "KP_H";
+             wait-ms = <5>;
+             tap-ms = <5>;
+        }; 
     };
 
     combos {
