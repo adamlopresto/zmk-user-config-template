@@ -1049,6 +1049,16 @@
             wait-ms = <5>;
             tap-ms = <5>;
         };
+
+        kp_h: kp_h {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&sl 15 &macro_param_1to1 &kp MACRO_PLACEHOLDER &kp>;
+            label = "KP_H";
+            wait-ms = <5>;
+            tap-ms = <5>;
+        };
+        
     };
 
     combos {
@@ -1189,9 +1199,9 @@
             bindings = <
 &kp F12              &bt BT_SEL 0  &bt BT_SEL 1     &kp F3             &kp LA(F4)                    &kp F5                           &rgb_ug RGB_TOG  &kp F7               &kp F8                        &kp F9       &kp F10          &kp F11
 &kp GRAVE            &kp N1        &kp N2           &kp N3             &kp N4                        &kp N5                           &kp N6           &kp N7               &kp N8                        &kp N9       &kp N0           &kp BACKSLASH
-&kp TAB              &the_macro    &kp W            &kp E              &kp R                         &kp T                            &kp Y            &kp U                &kp I                         &kp O        &kp SEMICOLON    &hyphen_emdash 0 MINUS
-&ctrl_esc LCTRL ESC  &hml LGUI A   &hml LEFT_ALT S  &hml LEFT_SHIFT D  &hml LCTRL F                  &kp G                            &kp H            &hmr RCTRL J         &hmr LSHIFT K                 &hmr LALT L  &hmr LGUI P      &single_quote_ht 0 APOSTROPHE
-&kp Q                &kp Z         &kp X            &kp C              &kp V                         &kp B                            &kp N            &kp M                &kp COMMA                     &dot 13 DOT  &kp FSLH         &double_quote_ht 0 DOUBLE_QUOTES
+&kp TAB              &the_macro    &kp_h W          &kp E              &kp R                         &kp_h T                          &kp Y            &kp U                &kp I                         &kp O        &kp SEMICOLON    &hyphen_emdash 0 MINUS
+&ctrl_esc LCTRL ESC  &hml LGUI A   &hml LEFT_ALT S  &hml LEFT_SHIFT D  &hml LCTRL F                  &kp_h G                          &kp H            &hmr RCTRL J         &hmr LSHIFT K                 &hmr LALT L  &hmr LGUI P      &single_quote_ht 0 APOSTROPHE
+&kp Q                &kp Z         &kp X            &kp_h C            &kp V                         &kp B                            &kp N            &kp M                &kp COMMA                     &dot 13 DOT  &kp FSLH         &double_quote_ht 0 DOUBLE_QUOTES
 &win_left            &win_right    &mkp MCLK        &mkp LCLK          &trans                                                                          &trans               &kp UNDERSCORE                &kp EQUAL    &kp LC(LS(TAB))  &kp LC(TAB)
                                                                        &rgb_layer_tap_enter 3 ENTER  &shift_dance  &hyper_tapdance    &mkp MCLK        &mkp LCLK            &rgb_layer_tap_space 1 SPACE
                                                                        &mkp RCLK                     &kp DEL       &kp RALT           &kp BACKSLASH    &kp BACKSPACE        &kp LC(BACKSPACE)
@@ -1367,6 +1377,18 @@
             >;
         };
 
+        h_layer {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans            &trans  &kp H   &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                            &trans  &trans  &trans  &trans  &trans
+                                &trans  &trans  &trans    &trans  &trans  &trans
+                                &trans  &trans  &trans    &trans  &trans  &trans
+            >;
+        };
     };
 };
 
