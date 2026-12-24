@@ -141,7 +141,7 @@
             hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 48 49 50 51 52 53 60 61 62 63 64 70 71 72 73 74 76 77 78 79 80 75 81>;
         };
 
-        hml_new_sentence: homerow_mod_left_ns {
+        hml_new_sentence_h: homerow_mod_left_ns_h {
             compatible = "zmk,behavior-hold-tap";
             label = "Homerow mod left ns";
             bindings = <&cancel_layer_kp>, <&sentence_start_kp_h>;
@@ -155,7 +155,7 @@
             hold-trigger-key-positions = <70 71 72 78 77 76 65 73 74 75 79 80 81 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47 54 55 56 57 58 59 65 66 67 68 69>;
         };
 
-        hmr_new_sentence: homerow_mod_right_ns {
+        hmr_new_sentence_h: homerow_mod_right_ns_h {
             compatible = "zmk,behavior-hold-tap";
             label = "homerow mod right ns";
             bindings = <&cancel_layer_kp>, <&sentence_start_kp_h>;
