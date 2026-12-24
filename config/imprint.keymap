@@ -776,7 +776,6 @@
             tap-ms = <0>;
         };
 
-/*
         double_quotes_pair: double_quotes_pair {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -790,41 +789,7 @@
             bindings = <&kp RA(N6) &kp SINGLE_QUOTE &kp RA(N9) &kp SINGLE_QUOTE &kp LEFT>;
             label = "SINGLE_QUOTES_PAIR";
         };
-*/
-        double_quotes_pair: double_quotes_pair {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <10>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N4 &kp KP_N7>
-                , <&macro_release &kp LALT>
-                , <&macro_press &kp LALT>
-                , <&macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N4 &kp KP_N8>
-                , <&macro_release &kp LALT>
-                , <&kp LEFT>
-                ;
-            label = "DOUBLE_QUOTES_PAIR";
-        };
-
-        single_quotes_pair: single_quotes_pair {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <10>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N4 &kp KP_N5>
-                , <&macro_release &kp LALT>
-                , <&macro_press &kp LALT>
-                , <&macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N4 &kp KP_N6>
-                , <&macro_release &kp LALT>
-                , <&kp LEFT>
-                ;
-            label = "SINGLE_QUOTES_PAIR";
-        };
-    
+   
         the_macro: the_macro {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
