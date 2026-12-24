@@ -16,6 +16,7 @@
 / {
     chosen { zmk,physical_layout = &physical_layout_imprint_function_row_full_bottom_row; };
 
+/*
     layer_listeners {
         compatible = "zmk,layer-listeners";
 
@@ -29,6 +30,7 @@
             bindings = <&kt_on K_APP &kt_off K_APP>;
         };
     };
+    */
 
     behaviors {
         shift_dance: shift_dance {
@@ -123,7 +125,7 @@
             compatible = "zmk,behavior-tap-dance";
             label = "HYPER_TAPDANCE";
             #binding-cells = <0>;
-            bindings = <&sl 12>, <&kp F14>;
+            bindings = <&hyper_hold>, <&kp F14>;
         };
 
         win_left: win_left {
@@ -389,12 +391,15 @@
             excluded-positions = <64>;
         };
 
+/*
         zip_scroll_to_vol: zip_scroll_to_vol {
             compatible = "zmk,input-processor-keybind";
             #input-processor-cells = <0>;
             bindings = <&none>, <&none>, <&kp C_VOL_UP>, <&kp C_VOL_DN>;
         };
+        */
 
+/*
         zip_keybind_keys: zip_keybind_keys {
             compatible = "zmk,input-processor-keybind";
             #input-processor-cells = <0>;
@@ -410,7 +415,7 @@
             // max_threshold = <200>
             // max_pending_activations = <10>
         };
-
+*/
         alt_f4: alt_f4 {
             compatible = "zmk,behavior-mod-morph";
             label = "ALT_F4";
@@ -1377,7 +1382,7 @@
         input-processors = <&zip_xy_scaler 0 1>;
     };
     */
-
+/*
     arrows {
         layers = <3>;
         input-processors = <&zip_keybind_keys>;
@@ -1388,6 +1393,7 @@
         layers = <3>;
         input-processors = <&zip_xy_scaler 0 1>;
     };
+    */
 
     as_mouse {
         layers = <5 10>;
@@ -1442,11 +1448,13 @@
             <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
     };
 
+/*
     volume_override {
         layers = <1>;
         input-processors = <&zip_scroll_to_vol>;
         process-next;
     };
+    */
 
     volume_override_prevent_movement {
         layers = <1>;
